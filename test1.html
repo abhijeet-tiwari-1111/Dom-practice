@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Data</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            min-height: 100vh;
+            padding: 40px 7%;
+            color: #1e293b;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 36px;
+            color: #172554;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+        }
+
+        #user {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        #user p {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 14px;
+            border-left: 5px solid #2563eb;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            line-height: 2;
+            font-size: 15px;
+            transition: 0.3s ease;
+            overflow-wrap: anywhere;
+        }
+
+        #user p:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.15);
+        }
+
+        button {
+            padding: 13px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-right: 12px;
+        }
+
+        button:first-of-type {
+            background: #2563eb;
+            color: white;
+        }
+
+        button:last-of-type {
+            background: #dc2626;
+            color: white;
+        }
+
+        button:first-of-type:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        button:last-of-type:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            button {
+                margin-bottom: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Users Data</h1>
+    <div id="user"></div>
+
+    <button onclick="saveuser()">Save Data</button>
+    <button onclick="clearuser()">Clear Data</button>
+
+    <script>
+        const user = document.getElementById("user");
+        let users = [];
+
+
+        function displayUsers(data) {
+
+            user.innerHTML = "";
+
+            data.forEach(item => {
+
+                const p = document.createElement("p");
+
+                p.innerHTML = `
+                    Id = ${item.id}<br>
+                    Name = ${item.name}<br>
+                    Username = ${item.username}<br>
+                    Email = ${item.email}<br>
+                    Phone = ${item.phone}<br>
+                    Website = ${item.website}<br>
+                    Address = ${item.address.street}<br>
+                    Company = ${item.company.name}<br>`;
+
+                user.appendChild(p);
+
+            });
+        }
+
+
+        fetch("https://jsonplaceholder.typicode.com/users")
+
+            .then(response => response.json())
+            .then(data => {
+
+                users = data;
+
+
+                const saveData = localStorage.getItem("User");
+
+                saveData ? displayUsers(JSON.parse(saveData)) : displayUsers(users);
+
+
+            })
+
+            .catch(error => {
+
+                console.log("Users data not found", error);
+
+            });
+
+
+        function saveuser() {
+
+            localStorage.setItem("User", JSON.stringify(users));
+
+            Swal.fire({
+                title: "Success!",
+                text: "User Data Cleared Successfully!",
+                icon: "success",
+                confirmButtonText: "OK"
+            });
+        }
+
+
+        function clearuser() {
+
+            localStorage.removeItem("User");
+
+            user.innerHTML = "";
+
+            Swal.fire({
+                title: "Success!",
+                text: "User Data Cleared Successfully!",
+                icon: "success",
+                confirmButtonText: "OK"
+            });
+
+        }
+
+    </script>
+</body>
+
+</html>
